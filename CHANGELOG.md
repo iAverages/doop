@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.1](https://github.com/iAverages/doop/compare/v0.16.0...v0.16.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* **storage:** use path-style S3 addressing ([0eab99a](https://github.com/iAverages/doop/commit/0eab99ac177f21ce0a25c3f445669206b04c87be))
+
 ## [0.16.0](https://github.com/doop-design/doop/compare/v0.15.0...v0.16.0) (2026-11-28)
 
 
