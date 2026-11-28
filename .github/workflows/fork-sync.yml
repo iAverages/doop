@@ -1,0 +1,26 @@
+name: Sync with upstream
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      # A deploy key, because the Actions token may not push upstream's workflow
+      # changes and its pushes would not start the image build.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ssh-key: ${{ secrets.SYNC_DEPLOY_KEY }}
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch https://github.com/doop-design/doop.git main
+          git rebase FETCH_HEAD
+          git push --force-with-lease origin main
